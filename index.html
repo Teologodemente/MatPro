@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatPro · Matemáticas paso a paso</title>
+<meta name="description" content="MatPro: sumas, restas, multiplicaciones y divisiones en columna, con procedimiento paso a paso, llevadas y la casita de la división.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-bg" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="logo">
+    <span class="logoIcon" aria-hidden="true">∑</span>
+    <h1>Mat<span class="accent">Pro</span></h1>
+  </div>
+  <p class="sub">Aprende sumas, restas, multiplicaciones y divisiones<br class="brDesk"> con el procedimiento explicado paso a paso.</p>
+  <div class="badges">
+    <span class="badge">✏️ Estilo cuaderno</span>
+    <span class="badge">🧠 Paso a paso</span>
+    <span class="badge">🎯 Practica y verifica</span>
+  </div>
+</header>
+
+<main>
+  <!-- ===== MENÚ DE INICIO ===== -->
+  <section class="panel homeMenu" id="homeMenu">
+    <div class="homeLogo" aria-hidden="true">∑</div>
+    <h2 class="panelTitle">¿Qué quieres practicar?</h2>
+    <div class="menuButtons">
+      <button class="menuBtn m-suma" data-op="suma">➕ Suma</button>
+      <button class="menuBtn m-resta" data-op="resta">➖ Resta</button>
+      <button class="menuBtn m-multi" data-op="multi">✖️ Multiplicación</button>
+      <button class="menuBtn m-div" data-op="div">➗ División</button>
+    </div>
+  </section>
+
+  <!-- ===== PANEL DE CONFIGURACIÓN ===== -->
+  <section class="panel" id="configPanel" hidden>
+    <button class="btnVolver" id="btnVolver">⬅️ Volver al inicio</button>
+    <h2 class="panelTitle" id="opTitle">Elige tu operación</h2>
+    <div class="numInputs" id="numInputs">
+      <!-- renglones generados por JS -->
+    </div>
+    <div class="addRow" id="addRow">
+      <button class="btnAdd" id="btnAddRow">➕ Añadir renglón</button>
+      <button class="btnAdd del" id="btnDelRow">➖ Quitar renglón</button>
+    </div>
+
+    <div class="digitsRow">
+      <span>Cifras:</span>
+      <button class="digitBtn active" data-digits="1">1</button>
+      <button class="digitBtn" data-digits="2">2</button>
+      <button class="digitBtn" data-digits="3">3</button>
+      <button class="btnRandom" id="btnRandom">🎲 Números al azar</button>
+    </div>
+
+    <div class="actionRow">
+      <button class="btnMain" id="btnSolve">✅ Resolver</button>
+      <button class="btnGhost" id="btnCheck">🎯 Verificar mi respuesta</button>
+    </div>
+
+    <div class="answerRow" id="answerRow" hidden>
+      <label>Escribe tu respuesta:
+        <input type="number" id="userAnswer" placeholder="¿cuál crees que es?" inputmode="numeric">
+      </label>
+      <div id="checkResult"></div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTADO ===== -->
+  <section class="panel result" id="resultPanel" hidden>
+    <h2 id="resultTitle"></h2>
+
+    <!-- Operación en columnas estilo cuaderno -->
+    <div class="board" id="board"></div>
+
+    <!-- Procedimiento paso a paso -->
+    <h3>📋 Procedimiento paso a paso</h3>
+    <ol class="steps" id="steps"></ol>
+
+    <!-- Llevadas / prestadas -->
+    <h3 id="carriesTitle">✍️ Llevadas / Prestadas</h3>
+    <div id="carries" class="carries"></div>
+
+    <p class="final" id="finalAnswer"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Hecho con ❤️ para practicar matemáticas · MatPro</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
